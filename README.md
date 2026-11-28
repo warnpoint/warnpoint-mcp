@@ -1,0 +1,78 @@
+<p align="center"><a href="https://warnpoint.com"><img src="https://warnpoint.com/icon-512.png" width="80" alt="WARNPOINT"></a></p>
+
+<h1 align="center">WARNPOINT MCP server</h1>
+<p align="center"><b>Live global conflict and instability data for AI assistants</b><br>
+Remote · read-only · no API key · <code>https://warnpoint.com/mcp</code></p>
+
+---
+
+WARNPOINT tracks armed conflict and instability worldwide from 1,000+ graded news and official sources, updated every 15 minutes. This server gives any MCP client the same data the [live map](https://warnpoint.com/map) shows: the global threat index, country risk scores, located incidents, top news, escalation warnings, internet outages, space weather and satellite before/after imagery of reported strike sites.
+
+This repository is documentation only. The server is hosted by WARNPOINT; there is nothing to install or run.
+
+## Connect
+
+**Endpoint:** `https://warnpoint.com/mcp` (Streamable HTTP, no authentication)
+
+**Claude (claude.ai / Claude Desktop):** Settings → Connectors → Add custom connector → paste the URL.
+
+**Claude Code**
+
+```bash
+claude mcp add --transport http warnpoint https://warnpoint.com/mcp
+```
+
+**ChatGPT:** Settings → Connectors → Create (developer mode) → paste the URL, authentication: none.
+
+**Cursor** (`~/.cursor/mcp.json`)
+
+```json
+{ "mcpServers": { "warnpoint": { "url": "https://warnpoint.com/mcp" } } }
+```
+
+**VS Code** (`.vscode/mcp.json`)
+
+```json
+{ "servers": { "warnpoint": { "type": "http", "url": "https://warnpoint.com/mcp" } } }
+```
+
+**Clients that only speak stdio** can bridge with [mcp-remote](https://www.npmjs.com/package/mcp-remote):
+
+```json
+{ "mcpServers": { "warnpoint": { "command": "npx", "args": ["-y", "mcp-remote", "https://warnpoint.com/mcp"] } } }
+```
+
+## Tools
+
+| Tool | What it returns | Arguments |
+|---|---|---|
+| `get_threat_index` | The WARNPOINT Global Threat Index (WPI, 0–100, five tiers) and what drives it: major conflicts, escalating countries, active warnings | — |
+| `list_country_risk` | Countries ranked by instability score (0–100) from the last 24 h of reporting, with tier and report counts | `limit` |
+| `get_country` | One country: score and tier, latest headline, incidents in the last 24 h, any internet outage. Name or ISO code | `country` |
+| `list_incidents` | Located incidents (strikes, missile and drone attacks, airstrikes, explosions, military movement) in the last 24 h, each with its outlets | `country`, `type`, `limit` |
+| `top_news` | Top world-news stories, clustered across outlets and ranked by breadth, recency and severity | `limit` |
+| `conflict_warnings` | Escalation scenarios (e.g. Russia–NATO, Iran–Israel, Gulf, Taiwan Strait): level, tripwires tripped, assessment | — |
+| `internet_outages` | Ongoing national internet outages (IODA, Georgia Tech) and disruptions confirmed by Cloudflare Radar | — |
+| `space_weather` | NOAA space-weather scales (G, R, S), Kp index, 3-day forecast and what it means for GPS, radio and polar flights | — |
+| `satellite_watch` | Reported strike sites watched from space: Sentinel-2 / Sentinel-1 before/after pairs and NASA FIRMS heat near each site. Not live imagery | `show` |
+
+## Try asking
+
+- "What's the global threat level right now, and what's driving it?"
+- "Which countries are most unstable today?"
+- "Any strikes reported in Sudan in the last 24 hours?"
+- "Is there an internet outage in Iran?"
+- "Show me satellite before/after images of recent strike sites."
+
+## How to cite
+
+Every result links to the WARNPOINT page it came from. Scores are WARNPOINT assessments of reporting, not official figures; incidents are reports, attributed to their outlets. See the [methodology](https://warnpoint.com/methodology) and [editorial standards](https://warnpoint.com/editorial).
+
+## Listings
+
+- Official MCP Registry: `com.warnpoint/warnpoint`
+- [Glama](https://glama.ai/mcp/connectors/com.warnpoint/warnpoint)
+
+## Support
+
+hello@warnpoint.com · [warnpoint.com](https://warnpoint.com) · [X @Warnpoint](https://x.com/Warnpoint)
