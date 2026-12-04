@@ -3,7 +3,7 @@
 <h1 align="center">WARNPOINT MCP server</h1>
 <p align="center"><b>Live global conflict and instability data for AI assistants</b><br>
 Hosted or local · read-only · no API key · <code>https://warnpoint.com/mcp</code></p>
-<p align="center"><a href="https://warnpoint.com/?utm_source=badge&utm_medium=embed&utm_campaign=wpi_badge"><img src="https://warnpoint.com/badge/wpi.svg" alt="WARNPOINT Global Threat Index (live)"></a></p>
+<p align="center"><a href="https://warnpoint.com/?utm_source=badge&utm_medium=embed&utm_campaign=wpi_badge"><img src="https://warnpoint.com/badge/wpi.svg" alt="WARNPOINT Global Threat Index (live)"></a> <a href="https://ai-powered.com/mcp/warnpoint/status"><img src="https://ai-powered.com/badge/warnpoint.svg" alt="WARNPOINT on AI-Powered"></a></p>
 
 ---
 
