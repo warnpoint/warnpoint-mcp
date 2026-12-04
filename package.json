@@ -1,0 +1,17 @@
+{
+  "name": "warnpoint-mcp",
+  "version": "1.0.0",
+  "description": "WARNPOINT MCP server: live global conflict and instability data (threat index, country risk, incidents, warnings, outages, satellite before/after) for AI assistants. No API key.",
+  "type": "module",
+  "bin": { "warnpoint-mcp": "index.js" },
+  "main": "index.js",
+  "files": ["index.js", "README.md"],
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "node index.js", "test": "node test.mjs" },
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "osint", "geopolitics", "conflict", "threat-intelligence", "claude"],
+  "homepage": "https://warnpoint.com/mcp",
+  "repository": { "type": "git", "url": "git+https://github.com/warnpoint/warnpoint-mcp.git" },
+  "bugs": { "url": "https://github.com/warnpoint/warnpoint-mcp/issues" },
+  "author": "WARNPOINT <hello@warnpoint.com> (https://warnpoint.com)",
+  "license": "MIT"
+}

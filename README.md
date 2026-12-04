@@ -2,13 +2,13 @@
 
 <h1 align="center">WARNPOINT MCP server</h1>
 <p align="center"><b>Live global conflict and instability data for AI assistants</b><br>
-Remote · read-only · no API key · <code>https://warnpoint.com/mcp</code></p>
+Hosted or local · read-only · no API key · <code>https://warnpoint.com/mcp</code></p>
 
 ---
 
 WARNPOINT tracks armed conflict and instability worldwide from 1,000+ graded news and official sources, updated every 15 minutes. This server gives any MCP client the same data the [live map](https://warnpoint.com/map) shows: the global threat index, country risk scores, located incidents, top news, escalation warnings, internet outages, space weather and satellite before/after imagery of reported strike sites.
 
-This repository is documentation only. The server is hosted by WARNPOINT; there is nothing to install or run.
+Use it two ways: connect to the **hosted server** by URL (nothing to install), or **run it locally** over stdio with `npx` or Docker. Both return the same live data.
 
 ## Connect
 
@@ -36,11 +36,29 @@ claude mcp add --transport http warnpoint https://warnpoint.com/mcp
 { "servers": { "warnpoint": { "type": "http", "url": "https://warnpoint.com/mcp" } } }
 ```
 
-**Clients that only speak stdio** can bridge with [mcp-remote](https://www.npmjs.com/package/mcp-remote):
+## Run locally (stdio)
+
+For clients that start MCP servers as a local process. Node 18+, no dependencies, no key.
 
 ```json
-{ "mcpServers": { "warnpoint": { "command": "npx", "args": ["-y", "mcp-remote", "https://warnpoint.com/mcp"] } } }
+{ "mcpServers": { "warnpoint": { "command": "npx", "args": ["-y", "github:warnpoint/warnpoint-mcp"] } } }
 ```
+
+Or from a clone:
+
+```bash
+git clone https://github.com/warnpoint/warnpoint-mcp && cd warnpoint-mcp
+node index.js        # MCP over stdin/stdout
+npm test             # smoke test against the live API
+```
+
+Or with Docker:
+
+```bash
+docker build -t warnpoint-mcp . && docker run -i --rm warnpoint-mcp
+```
+
+The local server answers MCP itself and fetches each tool result from WARNPOINT's public API (`WARNPOINT_URL`, default `https://warnpoint.com/mcp`). Limit: 60 requests a minute per address.
 
 ## Tools
 
@@ -71,7 +89,12 @@ Every result links to the WARNPOINT page it came from. Scores are WARNPOINT asse
 ## Listings
 
 - Official MCP Registry: `com.warnpoint/warnpoint`
-- [Glama](https://glama.ai/mcp/connectors/com.warnpoint/warnpoint)
+- [Glama connector](https://glama.ai/mcp/connectors/com.warnpoint/warnpoint): browse the tools, check the quality score and try the server in Glama's MCP Inspector
+- Setup page: [warnpoint.com/mcp](https://warnpoint.com/mcp)
+
+## License
+
+MIT
 
 ## Support
 
