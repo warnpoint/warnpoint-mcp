@@ -61,6 +61,15 @@ docker build -t warnpoint-mcp . && docker run -i --rm warnpoint-mcp
 
 The local server answers MCP itself and fetches each tool result from WARNPOINT's public API (`WARNPOINT_URL`, default `https://warnpoint.com/mcp`). Limit: 60 requests a minute per address.
 
+## Try it on Glama
+
+[![WARNPOINT MCP server](https://glama.ai/mcp/servers/warnpoint/warnpoint-mcp/badges/card.svg)](https://glama.ai/mcp/servers/warnpoint/warnpoint-mcp)
+
+WARNPOINT is listed on [Glama](https://glama.ai/mcp/servers/warnpoint/warnpoint-mcp). There you can:
+
+- browse the server's tools and check its quality score
+- test the server online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing anything
+
 ## Tools
 
 | Tool | What it returns | Arguments |
@@ -90,6 +99,7 @@ Every result links to the WARNPOINT page it came from. Scores are WARNPOINT asse
 ## Listings
 
 - Official MCP Registry: `com.warnpoint/warnpoint`
+- [Glama server](https://glama.ai/mcp/servers/warnpoint/warnpoint-mcp) (this repository)
 - [Glama connector](https://glama.ai/mcp/connectors/com.warnpoint/warnpoint): browse the tools, check the quality score and try the server in Glama's MCP Inspector
 - Setup page: [warnpoint.com/mcp](https://warnpoint.com/mcp)
 
