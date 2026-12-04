@@ -3,6 +3,7 @@
 <h1 align="center">WARNPOINT MCP server</h1>
 <p align="center"><b>Live global conflict and instability data for AI assistants</b><br>
 Hosted or local · read-only · no API key · <code>https://warnpoint.com/mcp</code></p>
+<p align="center"><a href="https://warnpoint.com/?utm_source=badge&utm_medium=embed&utm_campaign=wpi_badge"><img src="https://warnpoint.com/badge/wpi.svg" alt="WARNPOINT Global Threat Index (live)"></a></p>
 
 ---
 
@@ -91,6 +92,14 @@ Every result links to the WARNPOINT page it came from. Scores are WARNPOINT asse
 - Official MCP Registry: `com.warnpoint/warnpoint`
 - [Glama connector](https://glama.ai/mcp/connectors/com.warnpoint/warnpoint): browse the tools, check the quality score and try the server in Glama's MCP Inspector
 - Setup page: [warnpoint.com/mcp](https://warnpoint.com/mcp)
+
+## Embed the live threat index
+
+The badge at the top is live (refreshed every 10 minutes). Put it in your own README or page:
+
+```markdown
+[![WARNPOINT Global Threat Index](https://warnpoint.com/badge/wpi.svg)](https://warnpoint.com/?utm_source=badge&utm_medium=embed&utm_campaign=wpi_badge)
+```
 
 ## License
 
